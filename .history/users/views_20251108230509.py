@@ -1,0 +1,33 @@
+from django.shortcuts import render
+from django.http import HttpResponseRedirect
+from django.urls import reverse
+from django.contrib.auth import authenticate, login, logout
+
+# Create your views here.
+
+
+def index(request):
+    if not request.user.is_authenticated:
+        return HttpResponseRedirect(reverse("login"))
+    
+    
+def login(request):
+    if request.method == "POST":
+        Username = request.POST["Username"]
+        Password = request.POST["Password"]
+        user = authenticate(request, username=Username, password=Password)
+        if user is not None:
+            login(request, user)
+            return HttpResponseRedirect(reverse("index"))
+        
+        else:
+            return render(request, "users/login.html", 
+                          {
+                              "message": "invalid credentials."
+                          })
+
+
+
+
+def logout(request):
+    pass

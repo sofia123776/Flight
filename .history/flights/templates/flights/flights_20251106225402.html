@@ -1,0 +1,25 @@
+{% extends "flights/layout.html" %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> FLIGHTS</title>
+</head>
+<body>
+    <h1>FLIGHTS</h1>
+
+    {% block body%}
+
+    
+    <ul>
+        {% for flight in flights%}
+        <li>Flight {{ flight.id}}: {{ flight.origin}} to {{flight.destination}}</li>
+        {% endfor %}
+    </ul>
+    
+    {% endblock %}
+    
+</body>
+</html>
